@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Email Details</h2>
+    <div class="email-details">
+        <p><strong>Sender:</strong> {{ email.sender_username }}</p>
+        <p><strong>History:</strong> {{ email.timestamp }}</p>
+        <hr>
+        <h3>Message Content:</h3>
+        <pre class="message-body">{{ message }}</pre>
+        <hr>
+        <div class="verification-status">
+            <h4>Security Verification</h4>
+            <p>
+                <strong>Digital Signature Status:</strong> 
+                <span class="{{ 'valid' if 'Geçerli' in signature_status else 'invalid' }}">
+                    {{ signature_status }}
+                </span>
+            </p>
+        </div>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="back-link">Return to Inbox</a>
+{% endblock %}

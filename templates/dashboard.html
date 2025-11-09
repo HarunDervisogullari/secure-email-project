@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="dashboard-header">
+        <h2>Hoş Geldin, {{ session.username }}!</h2>
+        <a href="{{ url_for('logout') }}" class="logout-button">Log Out</a>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="actions">
+        <a href="{{ url_for('compose') }}" class="compose-button">Write a New Email</a>
+    </div>
+
+    <h3>Gelen Kutusu</h3>
+    <div class="inbox">
+        {% if emails %}
+            <ul class="email-list">
+                {% for email in emails %}
+                    <li>
+                        <a href="{{ url_for('view_email', email_id=email.id) }}">
+                            <span class="sender">Sender: {{ email.sender_username }}</span>
+                            <span class="timestamp">{{ email.timestamp }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>There are no emails in your inbox yet..</p>
+        {% endif %}
+    </div>
+{% endblock %}
